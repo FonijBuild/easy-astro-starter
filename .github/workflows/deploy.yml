@@ -25,14 +25,12 @@ jobs:
         uses: withastro/action@v5
         with:
           node-version: 26
-          package-manager: pnpm@12.23.0
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Deploy to GitHub Pages
