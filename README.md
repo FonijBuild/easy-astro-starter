@@ -31,17 +31,11 @@
 
 ## Baseline
 
-- Astro + Starlight with Markdown and MDX authoring
 - Built-in search, responsive navigation, syntax highlighting, and SEO foundations
-- Light and dark themes with a compact theme toggle
-- Internationalization with English and Persian examples
-- RTL support for Persian and other right-to-left locales
-- Reusable custom Astro components inside MDX
-- Custom Starlight component overrides
-- TypeScript 7 type-checking for `.ts` and `.astro` files
+- Light and dark themes
+- Internationalization
 - Biome formatting and linting
 - Static output with GitHub Pages deployment
-- Zero-config GitHub Pages repository detection
 - Spec-driven documentation workflow for AI coding agents
 
 ## Quick start
@@ -49,7 +43,7 @@
 Preferred:
 
 ```bash
-fonij create my-docs
+npx @fonijbuild/cli create my-docs
 ```
 
 Direct template use:
@@ -201,21 +195,6 @@ public/CNAME
 
 containing the domain name.
 
-## Project contract
-
-- `.fonij/starter.json` describes this foundation to Fonij.
-- `AGENTS.md` is the canonical repository contract for AI coding agents.
-- `specs/` contains implementation-ready specifications and documentation plans.
-- `src/content/docs/` contains published documentation.
-- `src/content/i18n/` contains custom UI translations.
-- `src/components/content/` contains author-facing MDX components.
-- `src/components/starlight/` contains Starlight UI overrides.
-- Keep documentation grounded in the actual project implementation.
-- Keep specifications, implementation, and published documentation synchronized.
-- Keep `pnpm check` green before merging changes.
-
 ## Contributing
 
-Keep changes focused, preserve the starter's minimal architecture, and avoid adding dependencies or abstractions without a concrete need.
-
-For bugs or proposals, use [Issues](https://github.com/FonijBuild/easy-starlight-docs-starter/issues). For broader questions and ideas, use [FonijBuild Discussions](https://github.com/orgs/FonijBuild/discussions).
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before contributing. Security issues must follow [`SECURITY.md`](SECURITY.md).

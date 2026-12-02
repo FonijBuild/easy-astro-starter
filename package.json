@@ -1,26 +1,31 @@
 {
-  "name": "easy-starlight-doc-starter",
-  "description": "",
-  "version": "1.0.0",
-  "type": "module",
-  "private": true,
-  "packageManager": "pnpm@12.25.1",
-  "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check && astro build",
-    "astro": "astro"
-  },
-  "dependencies": {
-    "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.4.13",
-    "sharp": "^0.35.6"
-  },
-  "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@biomejs/biome": "^2.6.9",
-    "typescript": "^6.0.3"
-  }
+	"name": "easy-starlight-doc-starter",
+	"description": "",
+	"version": "1.0.0",
+	"type": "module",
+	"private": true,
+	"packageManager": "pnpm@12.25.1",
+	"scripts": {
+		"prepare": "git config core.hooksPath .githooks",
+		"dev": "astro dev",
+		"start": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"format": "biome format --write .",
+		"lint": "biome lint .",
+		"fix": "biome check --write .",
+		"check": "biome check . && astro check",
+		"ci": "biome ci . && astro check && astro build",
+		"astro": "astro"
+	},
+	"dependencies": {
+		"@astrojs/starlight": "^0.43.2",
+		"astro": "^7.4.13",
+		"sharp": "^0.35.6"
+	},
+	"devDependencies": {
+		"@astrojs/check": "^0.9.12",
+		"@biomejs/biome": "^2.6.9",
+		"typescript": "^6.0.3"
+	}
 }

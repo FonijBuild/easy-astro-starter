@@ -1,16 +1,16 @@
 ---
-title: Easy Docs
-description: A Markdown-first home for technical and product documentation.
+title: Home
+description: Write Markdown, publish your documentation, and let GitHub handle the rest.
 template: splash
 sidebar:
   hidden: true
 hero:
-  title: Write you technical documentation in just 3 steps
-  tagline: 1. Write Markdown 2. Push to GitHub 3. Publish a fast static documentation site
+  title: Your documentation, made easy.
+  tagline: Write Markdown. Push to GitHub. Publish a fast, searchable documentation website.
   image:
     file: ../../assets/yourlogo.svg
   actions:
-    - text: Get started
+    - text: Start writing
       link: ./getting-started/
       icon: right-arrow
     - text: Writing guide
@@ -18,43 +18,50 @@ hero:
       variant: minimal
 ---
 
-## What this starter gives you
+## How it works
 
-- Markdown-first authoring with optional MDX when you need richer content.
-- File-based navigation powered by Starlight.
-- Built-in search, syntax highlighting, responsive navigation, and dark mode.
-- Static output with no backend runtime.
-- Automatic GitHub Pages deployment from the `main` branch.
-- A small, opinionated structure that is easy for humans and coding agents to maintain.
+1. **Write:** Add `.md` or `.mdx` files to `src/content/docs/`.
+2. **Preview:** Run `pnpm dev` to see your documentation locally.
+3. **Publish:** Push to GitHub. GitHub Actions builds and deploys your website automatically.
 
-## Write documentation
+## Add your first page
 
-Create a Markdown file anywhere under `src/content/docs/`:
+Create a Markdown file anywhere inside `src/content/docs/`:
 
 ```text
 src/content/docs/
 ├── index.md
 ├── getting-started.md
 ├── guides/
-│   └── writing-content.md
+│   └── my-guide.md
 └── reference/
-    └── project-structure.md
+    └── api.md
 ```
 
-Each Markdown page needs a `title` in frontmatter:
+Every page needs a title:
 
 ```md
 ---
-title: Authentication
+title: My First Guide
+description: A short description of this page.
 ---
 
-# Authentication
+# My First Guide
 
-Document the feature here.
+Start writing your documentation here.
 ```
 
-## Publish
+Your files become website pages automatically. Organize them into folders to keep your content structured.
 
-Push the repository to GitHub, choose **GitHub Actions** as the Pages source once, then push changes to `main`. The included workflow builds and deploys the site automatically.
+## Get started
 
-Continue with [Getting started](./getting-started/).
+```bash
+pnpm install
+pnpm dev
+```
+
+Open the local URL printed by Astro and start writing.
+
+When you're ready, push your changes to the `main` branch. **Make sure GitHub Pages is configured to use [GitHub Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow) as its deployment source.**
+
+That's it. No backend, database, or manual deployment needed.

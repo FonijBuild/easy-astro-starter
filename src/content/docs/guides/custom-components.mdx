@@ -5,12 +5,13 @@ sidebar:
   order: 2
 ---
 
-import Callout from "../../../components/content/Callout.astro";
+import Callout from "../../../components/ui/Callout.astro";
 
 Use plain Markdown for most documentation. When a page needs reusable UI, embeds, or richer presentation, use an `.mdx` file and import an Astro component from `src/components/content/`.
 
 <Callout title="MDX is opt-in">
-  Keep normal documentation in `.md` files. Use `.mdx` only on pages that actually need components.
+  Keep normal documentation in `.md` files. Use `.mdx` only on pages that
+  actually need components.
 </Callout>
 
 ## Create a component
@@ -18,7 +19,7 @@ Use plain Markdown for most documentation. When a page needs reusable UI, embeds
 Add an Astro component under:
 
 ```text
-src/components/content/
+src/components/ui/
 ```
 
 For example:
@@ -49,7 +50,7 @@ Create or rename the page to `.mdx`, then import the component:
 title: Architecture decision
 ---
 
-import Callout from "../../../components/content/Callout.astro";
+import Callout from "../../../components/ui/Callout.astro";
 
 # Architecture decision
 

@@ -5,13 +5,13 @@ sidebar:
   order: 2
 ---
 
-import Callout from "../../../../components/content/Callout.astro";
+import Callout from "../../../../components/ui/Callout.astro";
 
 برای بیشتر مستندات از Markdown ساده استفاده کنید. زمانی که یک صفحه به UI قابل استفاده مجدد، embed یا نمایش غنی‌تر نیاز دارد، از فایل `.mdx` استفاده کنید و یک Astro component را از `src/components/content/` import کنید.
 
 <Callout title="MDX اختیاری است">
-  مستندات معمولی را در فایل‌های `.md` نگه دارید. فقط صفحاتی را به `.mdx` تبدیل کنید که واقعاً به
-  component نیاز دارند.
+  مستندات معمولی را در فایل‌های `.md` نگه دارید. فقط صفحاتی را به `.mdx` تبدیل
+  کنید که واقعاً به component نیاز دارند.
 </Callout>
 
 ## ساخت یک component
@@ -19,7 +19,7 @@ import Callout from "../../../../components/content/Callout.astro";
 یک Astro component در مسیر زیر اضافه کنید:
 
 ```text
-src/components/content/
+src/components/ui/
 ```
 
 برای مثال:
@@ -50,7 +50,7 @@ const { title } = Astro.props;
 title: تصمیم معماری
 ---
 
-import Callout from "../../../../components/content/Callout.astro";
+import Callout from "../../../../components/ui/Callout.astro";
 
 # تصمیم معماری
 
@@ -61,6 +61,6 @@ import Callout from "../../../../components/content/Callout.astro";
 
 ## مرز مسئولیت‌ها را واضح نگه دارید
 
-از `src/components/content/` برای componentهایی استفاده کنید که نویسنده مستقیماً داخل صفحات MDX قرار می‌دهد. از `src/components/starlight/` فقط برای override کردن رابط کاربری خود Starlight، مانند footer سایت، استفاده کنید.
+از `src/components/ui/` برای componentهایی استفاده کنید که نویسنده مستقیماً داخل صفحات MDX قرار می‌دهد. از `src/components/starlight/` فقط برای override کردن رابط کاربری خود Starlight، مانند footer سایت، استفاده کنید.
 
 Astro componentها را ترجیح دهید چون به‌صورت پیش‌فرض به HTML استاتیک render می‌شوند. React، Vue، Svelte یا framework دیگری را فقط زمانی اضافه کنید که client-side interactivity واقعاً لازم باشد.
