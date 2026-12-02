@@ -566,7 +566,7 @@ Example:
 
 ```json
 {
-  "footer.text": "Powered by"
+	"footer.text": "Powered by"
 }
 ```
 
@@ -574,7 +574,7 @@ and:
 
 ```json
 {
-  "footer.text": "قدرت‌گرفته از"
+	"footer.text": "قدرت‌گرفته از"
 }
 ```
 
