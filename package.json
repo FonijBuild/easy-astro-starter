@@ -11,8 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check && astro build",
-    "astro": "astro",
-    "prepare": "vp config"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
@@ -21,6 +20,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.9",
     "typescript": "^6.0.3"
   }
 }

@@ -5,8 +5,8 @@
 **A production-ready Astro Starlight foundation for Markdown-first documentation, knowledge bases, and developer docs.**
 
 [![Use this template](https://img.shields.io/badge/use%20this%20template-2EA44F?logo=github&logoColor=white)](https://github.com/FonijBuild/easy-starlight-docs-starter/generate)
-[![Live Demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](https://fonijbuild.github.io/easy-starlight-docs-starter/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](https://fonijbuild.github.io/easy-starlight-docs-starter/)
 
 ![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)
 ![Starlight](https://img.shields.io/badge/Starlight-5B45FF)
@@ -21,12 +21,11 @@
 
 ## Best for
 
-- Developer and API documentation
-- Product documentation and knowledge bases
-- Open-source project documentation
-- Engineering handbooks and internal knowledge
-- Markdown-first static documentation sites
-- Multilingual documentation, including RTL languages
+✅ Developer and API documentation
+
+✅ Product documentation and knowledge bases
+
+✅ Markdown-first static documentation sites
 
 **Not for:** CMS-heavy publishing platforms, application dashboards, or products that require a backend runtime for their primary experience.
 
@@ -132,7 +131,9 @@ import Callout from "../../../components/content/Callout.astro";
 
 # Architecture
 
-<Callout title="Important">Custom components can still contain **Markdown content**.</Callout>
+<Callout title="Important">
+  Custom components can still contain **Markdown content**.
+</Callout>
 ```
 
 Prefer Astro components and static HTML. Add client-side JavaScript or another UI framework only when real interactivity requires it.
