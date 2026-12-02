@@ -24,8 +24,8 @@ jobs:
       - name: Install, build, and upload site
         uses: withastro/action@v5
         with:
-          node-version: 24
-          package-manager: pnpm@12.14.0
+          node-version: 26
+          package-manager: pnpm@12.23.0
 
   deploy:
     needs: build

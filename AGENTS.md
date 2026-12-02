@@ -1,18 +1,6 @@
-# AGENTS.md
+# 1. Mission
 
-This file is the canonical repository contract for AI coding agents working on this documentation project.
-
-These instructions are intentionally agent-agnostic. Follow them whether you are running through Codex, Claude, Cursor, Gemini, Copilot, or another coding agent.
-
-Do not create duplicate vendor-specific instruction systems unless the project explicitly requires one.
-
----
-
-## 1. Mission
-
-This repository is an Astro Starlight documentation site.
-
-Your job is to help maintain accurate, useful, structured documentation that reflects the real project it documents.
+This repository is an Astro Starlight documentation site. Your job is to help maintain accurate, useful, structured documentation that reflects the real project it documents.
 
 The documentation should be:
 
@@ -25,35 +13,9 @@ The documentation should be:
 - friendly to both humans and AI agents,
 - and synchronized with the project's specifications and implementation.
 
-Never optimize for producing the largest amount of documentation.
-
 Optimize for producing the smallest complete documentation system that helps its intended audience successfully use, understand, maintain, or operate the project.
 
----
-
-## 2. Core methodology
-
-This repository follows **spec-driven development**.
-
-The normal workflow is:
-
-```text
-Understand
-    ↓
-Inspect evidence
-    ↓
-Specify
-    ↓
-Implement
-    ↓
-Verify
-    ↓
-Synchronize
-```
-
-Do not begin a substantial documentation or architecture change by immediately editing files.
-
-First establish what should exist and why.
+This repository follows **spec-driven development**. Do not begin a substantial documentation or architecture change by immediately editing files. First establish what should exist and why.
 
 ---
 
@@ -94,24 +56,6 @@ src/content/docs/
 ```
 
 These files are the public documentation users read.
-
-### Architecture and contributor knowledge
-
-```text
-docs/
-```
-
-Use this directory for repository architecture, design decisions, maintenance guidance, deployment internals, and contributor-oriented knowledge that should not necessarily appear in public product documentation.
-
-### Agent rules
-
-```text
-AGENTS.md
-```
-
-This file defines how agents should work in this repository.
-
----
 
 ## 4. Never invent project behavior
 
@@ -156,23 +100,7 @@ deployment manifests
 existing specifications
 ```
 
-If evidence is missing, say so in the specification or documentation instead of guessing.
-
-If the specification and implementation disagree, do not silently reconcile them.
-
-Identify the mismatch and determine whether the task requires:
-
-```text
-implementation → match specification
-```
-
-or:
-
-```text
-specification → match implementation
-```
-
----
+If evidence is missing, say so in the specification or documentation instead of guessing. If the specification and implementation disagree, do not silently reconcile them.
 
 ## 5. Spec-driven workflow
 
@@ -1247,3 +1175,131 @@ Before finishing a substantial task, verify:
 ```
 
 When these conditions are true, the change is ready for review.
+
+## Source layout
+
+```text
+src/content/docs/       Documentation pages
+src/components/content/ Reusable components for MDX pages
+src/components/starlight/ Starlight UI overrides
+src/content.config.ts    Content collection contract
+src/styles/              Small theme overrides
+public/                  Unprocessed static assets
+```
+
+## Navigation
+
+Navigation is filesystem-driven by default. This minimizes duplicated configuration: adding or moving content under `src/content/docs/` is normally enough to change the site structure.
+
+Use per-page `sidebar` frontmatter only when explicit ordering, labels, badges, or visibility are needed.
+
+## Deployment model
+
+The project is built statically. GitHub Actions provides the default deployment path, but `dist/` is portable to any static host. Before pushing to github, change `site` and `base` in `astro.config.mjs`.
+
+## UI extension boundaries
+
+Use `src/components/content/` for reusable components that documentation authors explicitly import into `.mdx` pages. Keep ordinary content in `.md` files.
+
+Use `src/components/starlight/` only for Starlight UI overrides. The starter currently overrides the footer to preserve Starlight's default footer while adding the **Powered by FonijBuild** credit.
+
+The GitHub icon in the header uses Starlight's built-in `social` configuration. GitHub Actions automatically points it at the current repository; local or non-GitHub builds can provide `GITHUB_REPOSITORY_URL`.
+
+## Extension policy
+
+Prefer Starlight configuration and supported content features before introducing custom components. Prefer static Astro components over client-side UI frameworks. If the project evolves into a general product website or application, choose a more appropriate Fonij foundation rather than stretching this one beyond its content-first role.
+
+# Deployment
+
+## GitHub Pages
+
+The default workflow is `.github/workflows/deploy.yml`.
+
+One-time setup:
+
+1. Push the repository to GitHub.
+2. Open **Settings → Pages**.
+3. Set **Source** to **GitHub Actions**.
+
+After that, every push to `main` deploys automatically. The workflow can also be run manually.
+
+# Development
+
+## Requirements
+
+- Node.js >= 22
+- pnpm >12
+
+Install dependencies:
+
+```bash
+pnpm install
+```
+
+## Common commands
+
+```bash
+pnpm dev
+pnpm format
+pnpm format:check
+pnpm typecheck
+pnpm build
+pnpm preview
+pnpm check
+```
+
+`pnpm check` is the release gate for normal changes.
+
+## Content authoring
+
+Put documentation pages under `src/content/docs/`. Every page must have a frontmatter `title`.
+
+Prefer Markdown over MDX. Use `.mdx` only when a page needs custom components or richer composition. Put reusable documentation components under `src/components/content/`. Keep filenames lowercase and kebab-cased. Organize directories around reader intent, not implementation details.
+
+## Custom components
+
+Astro components used by content belong under `src/components/content/`. Import them directly from `.mdx` files. Starlight-level UI overrides belong under `src/components/starlight/` and must be wired through the `components` option in `astro.config.mjs`.
+
+Prefer server-rendered Astro components. Add a client UI framework only for genuinely interactive documentation widgets.
+
+See `src/content/docs/guides/custom-components.mdx` for the included example.
+
+## Formatting
+
+Prettier is the only formatting tool in the starter. `prettier-plugin-astro` is included so Astro files can be formatted correctly if custom components are added later.
+
+## Dependencies
+
+Keep the dependency surface small. Starlight already provides navigation, search, code highlighting, dark mode, and responsive documentation UI.
+
+<!--VITE PLUS START-->
+
+# Using Vite+, the Unified Toolchain for the Web
+
+This project is using Vite+, a unified toolchain built on top of Vite, Rolldown, Vitest, tsdown, Oxlint, Oxfmt, and Vite Task. Vite+ wraps runtime management, package management, and frontend tooling in a single global CLI called `vp`. Vite+ is distinct from Vite, and it invokes Vite through `vp dev` and `vp build`. Run `vp help` to print a list of commands and `vp <command> --help` for information about a specific command.
+
+Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.dev/guide/.
+
+## Built-in Commands vs Scripts
+
+`vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script or a `vite.config.ts` task. Scripts cannot overwrite built-ins, so `vp dev` and `vp run dev` may do different things. Check `package.json` and `vite.config.ts` first, and run `vp run <name>` when the project defines a script or task with that name.
+
+## Running Scripts
+
+Run TypeScript and JavaScript files with `vpx <file>`, for example `vpx ./scripts/seed.ts --dry-run`. It handles enums, decorators, JSX, and tsconfig `paths`, so do not add `tsx` or `ts-node` to run scripts. `vpx --watch <file>` reruns the file when a file it uses changes, in place of `tsx watch`. `vp node <file>` runs plain Node.js.
+
+## Tool Versions
+
+Run `vp toolchain` to show versions and relationships in the active Vite+
+release. Add a tool name to select part of the graph. For example, run
+`vp toolchain vite`. Use `--global` to ignore the local `vite-plus` package. Use
+`vp why <package>` to show the package-manager dependency graph.
+
+## Review Checklist
+
+- [ ] Run `vp install` after pulling remote changes and before getting started.
+- [ ] Run `vp check` and `vp test` to format, lint, type check and test changes.
+- [ ] Check if there are `vite.config.ts` tasks or `package.json` scripts necessary for validation, run via `vp run <script>`.
+- [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
+
+<!--VITE PLUS END-->

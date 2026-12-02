@@ -1,24 +1,13 @@
-/* =========================
-   Dark theme — default
-   ========================= */
-
 :root {
   color-scheme: dark;
 
-  /* Main foreground / background */
   --sl-color-white: #f8f9fb;
   --sl-color-black: #0b1020;
 
-  /* Accent */
   --sl-color-accent-low: #1f1b4d;
   --sl-color-accent: #7c73ff;
   --sl-color-accent-high: #d8d5ff;
 
-  /*
-   * Starlight gray scale:
-   * 1 = strongest foreground
-   * 6/7 = background / subtle surfaces
-   */
   --sl-color-gray-1: #eef0f5;
   --sl-color-gray-2: #c8cdd8;
   --sl-color-gray-3: #8a92a3;
@@ -27,7 +16,6 @@
   --sl-color-gray-6: #1b2335;
   --sl-color-gray-7: #11182a;
 
-  /* Semantic colors */
   --sl-color-text: #c8cdd8;
   --sl-color-text-accent: #d8d5ff;
 
@@ -36,26 +24,16 @@
   --sl-color-bg-sidebar: #0f1528;
 }
 
-/* =========================
-   Light theme
-   ========================= */
-
 :root[data-theme="light"] {
   color-scheme: light;
 
-  /*
-   * Yes, these look reversed.
-   * In Starlight they are semantic foreground/background tokens.
-   */
   --sl-color-white: #18213d;
   --sl-color-black: #ffffff;
 
-  /* Accent */
   --sl-color-accent-low: #eeedff;
   --sl-color-accent: #5147e5;
   --sl-color-accent-high: #292178;
 
-  /* Light-mode gray scale MUST also be overridden */
   --sl-color-gray-1: #252d44;
   --sl-color-gray-2: #424a5f;
   --sl-color-gray-3: #687084;
@@ -64,7 +42,6 @@
   --sl-color-gray-6: #e7e9ee;
   --sl-color-gray-7: #f4f5f8;
 
-  /* Semantic colors */
   --sl-color-text: #424a5f;
   --sl-color-text-accent: #292178;
 

@@ -132,9 +132,7 @@ import Callout from "../../../components/content/Callout.astro";
 
 # Architecture
 
-<Callout title="Important">
-  Custom components can still contain **Markdown content**.
-</Callout>
+<Callout title="Important">Custom components can still contain **Markdown content**.</Callout>
 ```
 
 Prefer Astro components and static HTML. Add client-side JavaScript or another UI framework only when real interactivity requires it.

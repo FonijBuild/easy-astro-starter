@@ -1,45 +1,15 @@
 // @ts-check
-import { existsSync, readFileSync } from "node:fs";
 
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
 
-const repository = process.env.GITHUB_REPOSITORY;
-const repositoryOwner = process.env.GITHUB_REPOSITORY_OWNER;
-const repositoryName = repository?.split("/")[1];
-
-const isGitHubActions = process.env.GITHUB_ACTIONS === "true";
-
-const isRootPagesRepository =
-  repositoryOwner &&
-  repositoryName &&
-  repositoryName.toLowerCase() === `${repositoryOwner.toLowerCase()}.github.io`;
-
-const customDomain = getCustomDomain();
-
-const site = customDomain
-  ? `https://${customDomain}`
-  : isGitHubActions && repositoryOwner
-    ? `https://${repositoryOwner.toLowerCase()}.github.io`
-    : undefined;
-
-const base =
-  customDomain || isRootPagesRepository
-    ? "/"
-    : isGitHubActions && repositoryName
-      ? `/${repositoryName}`
-      : "/";
-
-const githubUrl = repository
-  ? `${process.env.GITHUB_SERVER_URL ?? "https://github.com"}/${repository}`
-  : undefined;
-
-const editBaseUrl = githubUrl ? `${githubUrl}/edit/main/` : undefined;
-
 // https://astro.build/config
 export default defineConfig({
-  ...(site ? { site } : {}),
-  base,
+  // TODO : Add your site URL here, if you have one. This is used for generating sitemaps and RSS feeds.
+  site: "https://fonijbuild.github.io",
+  // TODO : Add your base URL here, if you are deploying to a subdirectory.
+  // Use your github repository name if you are deploying to GitHub Pages.
+  base: "/easy-starlight-doc-starter",
   integrations: [
     starlight({
       // If you need to customize the title for each locale,
@@ -81,37 +51,13 @@ export default defineConfig({
         ThemeSelect: "./src/components/starlight/ThemeToggle.astro",
       },
 
-      ...(githubUrl
-        ? {
-            social: [
-              {
-                icon: "github",
-                label: "GitHub repository",
-                href: githubUrl,
-              },
-            ],
-          }
-        : {}),
-
-      ...(editBaseUrl
-        ? {
-            editLink: {
-              baseUrl: editBaseUrl,
-            },
-          }
-        : {}),
+      social: [
+        {
+          icon: "github",
+          label: "GitHub repository",
+          href: "https://github.com/FonijBuild/easy-starlight-doc-starter",
+        },
+      ],
     }),
   ],
 });
-
-function getCustomDomain() {
-  const cnamePath = new URL("./public/CNAME", import.meta.url);
-
-  if (!existsSync(cnamePath)) {
-    return undefined;
-  }
-
-  const value = readFileSync(cnamePath, "utf8").trim();
-
-  return value || undefined;
-}

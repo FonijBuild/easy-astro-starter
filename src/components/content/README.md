@@ -11,7 +11,7 @@ Example:
 title: Component example
 ---
 
-import Callout from '../../../components/content/Callout.astro';
+import Callout from "../../../components/content/Callout.astro";
 
 <Callout title="Reusable UI">
   This content is still authored with **Markdown** inside the component.
