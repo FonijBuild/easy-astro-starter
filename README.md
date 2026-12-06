@@ -2,11 +2,11 @@
 
 # Easy Starlight Docs Starter
 
-**A production-ready Astro Starlight foundation for Markdown-first documentation, knowledge bases, and developer docs.**
+**A production-capable Astro Starlight foundation for Markdown-first documentation, knowledge bases, and developer docs.**
 
 [![Use this template](https://img.shields.io/badge/use%20this%20template-2EA44F?logo=github&logoColor=white)](https://github.com/FonijBuild/easy-starlight-docs-starter/generate)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](https://fonijbuild.github.io/easy-starlight-docs-starter/)
+[![Live Demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](https://fonijbuild.github.io/easy-starlight-doc-starter/)
 
 ![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)
 ![Starlight](https://img.shields.io/badge/Starlight-5B45FF)
