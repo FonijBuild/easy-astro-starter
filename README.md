@@ -1,19 +1,19 @@
 <div align="center">
 
-# Easy Starlight Doc Starter
+# Easy Astro Starter
 
 **A production-capable Astro Starlight starter for Markdown-first documentation sites.**
 
-[![Use this template](https://img.shields.io/badge/use%20this%20template-2EA44F?logo=github&logoColor=white)](https://github.com/FonijBuild/easy-starlight-doc-starter/generate)
+[![Use this template](https://img.shields.io/badge/use%20this%20template-2EA44F?logo=github&logoColor=white)](https://github.com/FonijBuild/easy-astro-starter/generate)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](https://fonijbuild.github.io/easy-starlight-doc-starter/)
+[![Live Demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](https://fonijbuild.github.io/easy-astro-starter/)
 
 ![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)
 ![Starlight](https://img.shields.io/badge/Starlight-5B45FF)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![pnpm](https://img.shields.io/badge/pnpm-F69220?logo=pnpm&logoColor=white)
 
-[Contribute](https://github.com/FonijBuild/.github/blob/main/CONTRIBUTING.md) · [Discussions](https://github.com/orgs/FonijBuild/discussions) · [Issues](https://github.com/FonijBuild/easy-starlight-doc-starter/issues)
+[Contribute](https://github.com/FonijBuild/.github/blob/main/CONTRIBUTING.md) · [Discussions](https://github.com/orgs/FonijBuild/discussions) · [Issues](https://github.com/FonijBuild/easy-astro-starter/issues)
 
 </div>
 
@@ -47,17 +47,17 @@
 **Using Fonij CLI (recommended):**
 
 ```bash
-npx @fonijbuild/cli create my-doc
+npx @fonijbuild/cli create my-product
 ```
 
 **Using GitHub CLI:**
 
 ```bash
-gh repo create my-doc \
-  --template FonijBuild/easy-starlight-doc-starter \
+gh repo create my-product \
+  --template FonijBuild/easy-astro-starter \
   --private --clone
 
-cd my-doc
+cd my-product
 pnpm install
 pnpm dev
 ```

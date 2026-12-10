@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "doc-starlight",
+	"id": "web-astro",
 	"templateVersion": "1.0.0",
 	"variables": [],
 	"setup": [],
