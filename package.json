@@ -1,12 +1,12 @@
 {
 	"name": "easy-astro-starter",
 	"description": "Production-capable Astro Starlight foundation for markdown-first documentation and knowledge website.",
-	"homepage": "https://fonijbuild.github.io/easy-starlight-doc-starter",
+	"homepage": "https://fonijbuild.github.io/easy-astro-starter",
 	"version": "1.0.0",
 	"type": "module",
 	"private": true,
 	"license": "MIT",
-	"packageManager": "pnpm@12.26.0",
+	"packageManager": "pnpm@12.29.0",
 	"scripts": {
 		"prepare": "git config core.hooksPath .githooks",
 		"dev": "astro dev",
@@ -20,9 +20,9 @@
 		"ci": "biome ci . && astro check && astro build"
 	},
 	"dependencies": {
-		"@astrojs/sitemap": "^3.7.6",
+		"@astrojs/sitemap": "3.7.7",
 		"@astrojs/starlight": "^0.43.2",
-		"astro": "^7.4.13",
+		"astro": "7.5.0",
 		"sharp": "^0.35.6"
 	},
 	"devDependencies": {

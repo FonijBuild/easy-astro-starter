@@ -1,10 +1,11 @@
-# build output
-dist/
-# generated types
-.astro/
-
-# dependencies
+# Dependencies
 node_modules/
+
+# Build output
+dist/
+
+# Generated types
+.astro/
 
 # logs
 npm-debug.log*
@@ -12,9 +13,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# environment variables
+# Environment files
 .env*
 !.env.example
 
-# macOS-specific files
+# MacOS-specific files
 .DS_Store
